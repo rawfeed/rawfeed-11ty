@@ -1,0 +1,32 @@
+<!doctype html>
+<html id="top" lang="{{ lang | escape }}" data-theme="{% if themeDefault == 'dark' %}dark{% else %}light{% endif %}" data-theme-default="{{ themeDefault }}">
+  {{ head }}
+  <body{{ toc }} data-layout="{{ page.layout | escape }}" data-terminal-enabled="{{ terminalEnabled }}" data-copy-label="{{ copyLabel | escape }}"{{ anchors }}{{ bodyStyle }}>
+    <a class="skip-link" href="#main-content">{{ skipLink | escape }}</a>
+    {{ navbar }}
+    <div class="default wrap"{{ wrapStyle }}>
+      <main class="content" id="main-content" tabindex="-1">
+        {% if isWeblog %}
+          <div class="weblog-navigation">
+            <div class="list-header">
+              {% if isIndex %}<h1>/{{ weblogTitle | escape }}</h1>{% else %}<div>/{{ weblogTitle | escape }}</div>{% endif %}
+              {{ weblogDescription }}
+            </div>
+            {{ subnav }}
+          </div>
+          <div id="weblog-content" data-view="{{ page.layout | escape }}" tabindex="-1">
+            {{ searchPanel }}
+            {{ content }}
+          </div>
+        {% else %}
+          {{ content }}
+        {% endif %}
+        {{ socialIcons }}
+      </main>
+    </div>
+    {{ footer }}
+    {% for script in scripts %}
+      <script src="{{ script.url | escape }}"{% if script.defer %} defer{% endif %}></script>
+    {% endfor %}
+  </body>
+</html>

@@ -1,0 +1,31 @@
+url: ""
+base: ""
+trailingSlash: ignore
+title: rawfeed
+author: William C. Canin
+seo:
+  image: ""
+feeds:
+  path: /feed.xml
+  json: false
+  tags: false
+  languages: false
+  full_content: false
+  limit: 20
+permalinks:
+  posts: /blog/:title/
+  pixels: /pixels/:title/
+tags:
+  enabled: true
+  layout: blog/posts_by_tag
+  permalink: /blog/tags/:name/
+pixels:
+  output: true
+pagination:
+  sort_field: date
+  sort_reverse: true
+  per_page: 50
+  permalink: /page/:num/
+  title: :title - Page :num
+  locale: ""
+  limit: 0

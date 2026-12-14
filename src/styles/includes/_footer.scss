@@ -1,0 +1,102 @@
+.top-link {
+  position: fixed;
+  color: var(--primary-color);
+  text-decoration: none !important;
+  bottom: var(--margin-bottom);
+  right: 1.2rem;
+  width: 45px;
+  height: 45px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  line-height: 1;
+  z-index: 1050; /* acima do conteúdo, abaixo de modals bootstrap */
+  pointer-events: auto; /* permite clique apenas nele */
+  transition: opacity .3s ease, transform .3s ease;
+  opacity: 0;
+}
+
+.top-link.show {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer {
+  border-top: 1px dotted var(--footer-border-color);
+  padding: 14px 0 24px;
+  color: var(--text-muted-color);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+
+  &-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &-message {
+    text-align: center;
+    margin-top: 6px;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  a[target="_blank"]::after {
+    content: none;
+  }
+
+  @media (max-width: 630px) {
+    &-wrapper {
+      display: block;
+    }
+
+    &-message {
+      text-align: left;
+    }
+  }
+}
+
+// Consent banner (footer.yml: consent.enable)
+.consent-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1060;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border-top: 1px solid var(--text-color);
+
+  &__text {
+    margin: 0;
+  }
+
+  &__btn {
+    background: none;
+    color: var(--text-color);
+    border: 1px solid var(--text-color);
+    padding: 0.2rem 0.9rem;
+    cursor: pointer;
+
+    &--granted {
+      font-weight: bold;
+    }
+  }
+}
+
+@media print {
+  .consent-banner {
+    display: none !important;
+  }
+}

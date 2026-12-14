@@ -1,0 +1,120 @@
+@use "reset";
+@use "typography";
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--site-font, "IBM Plex Mono", "DejaVu Sans Mono", Consolas, monospace);
+  font-size: var(--site-font-size, 16px);
+  line-height: 1.65;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+
+  code,
+  pre,
+  .highlight,
+  .code-block-container {
+    user-select: text !important;
+  }
+
+  .lineno {
+    user-select: none !important;
+  }
+
+  .btn-close {
+
+    &:active,
+    &:focus {
+      box-shadow: none !important;
+    }
+  }
+}
+
+a,
+.text-link {
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    background: var(--primary-color);
+    color: var(--bg-color);
+    text-decoration: none;
+  }
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.text-link {
+  border: 0;
+  background: none;
+  color: var(--primary-color);
+  padding: 0;
+
+  &:hover {
+    background: var(--primary-color);
+    color: var(--bg-color);
+    text-decoration: underline;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.disabled {
+  display: none !important;
+}
+
+.background_focus {
+  @media (min-width: 600px) {
+    background-color: var(--background-focus-color) !important;
+    border: 1px dotted var(--background-focus-border-color) !important;
+    padding: 15px !important;
+    // box-shadow: var(--background-focus-box-shadow) !important;
+  }
+}
+
+.rounding {
+  @media (min-width: 600px) {
+    border-radius: 10px !important;
+  }
+}
+
+.rounding-plugins {
+  @media (min-width: 600px) {
+    border-radius: 8px !important;
+  }
+}
+
+.spacer {
+  padding: 0 .3em;
+  opacity: .75;
+}
+
+.separator {
+  margin-right: 4px;
+}
+
+a[target="_blank"]::after {
+  content: "↗";
+  // font-size: .9em;
+  // margin-left: 0.25em;
+  // vertical-align: middle;
+}

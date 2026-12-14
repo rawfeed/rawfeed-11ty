@@ -1,0 +1,24 @@
+{%- include assigned -%}
+
+{%- assign separator = default.separator -%}
+
+<div class="container socials">
+  <div class="row">
+
+    {%- assign pos = "justify-content-center" -%}
+
+    {%- if include.pos == "left" -%}
+      {%- assign pos = "justify-content-start" -%}
+    {%- elsif include.pos == "right" -%}
+      {%- assign pos = "justify-content-end" -%}
+    {%- endif -%}
+
+    <div class="col-sm d-flex {{pos}}" style="padding: 0 !important;">
+      {%- assign links = socials.links -%}
+      {%- for item in links -%}
+        <a class="socials-link" title="{{ item.title | escape }}" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}</a><strong class="separator">{{separator}}</strong>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>

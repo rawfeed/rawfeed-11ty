@@ -1,0 +1,43 @@
+home:
+  terminal:
+    enable: true
+    user: rawfeed
+    hostname: linux
+    signal: "#"
+    welcome: Type 'help'
+    show_about_on_start: false
+    label: /dev/tty — terminal
+    input_label: Terminal command
+    clear: clear
+    status: tty ready · UTF-8
+    keys: ↑ ↓ history · Esc clear
+    shortcuts_label: "commands:"
+    shortcuts_hint: type a command or follow the links.
+    maximize: Maximize terminal
+    restore: Restore terminal size
+    error: ": command not found."
+    no_socials: No socials found
+    help:
+      description: |
+        Use the commands below:
+      commands:
+        title: ""
+        description: ""
+      menu: |
+        about ------------- A brief summary about 'rawfeed'
+        socials ----------- Links to my active social networks
+        clear ------------- Clear the terminal screen (or press Esc)
+        date -------------- Print the system date and time
+        help -------------- Print this menu
+      extra:
+        theme: Show or change the theme
+        lang: List or switch languages
+        ls: List pages in the site menu
+        cd: Open a path listed by ls
+        pwd: Print the current path
+        whoami: Print the terminal user
+        hostname: Print the terminal hostname
+        history: List commands in this session
+    messages:
+      unknown_language: "Unknown language. Available languages:"
+      unknown_destination: "Unknown destination. Available paths:"

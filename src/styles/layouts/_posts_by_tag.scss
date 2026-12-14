@@ -1,0 +1,50 @@
+@use "../components/index";
+
+.posts_by_tag {
+  margin-top: -.1rem !important;
+  margin-bottom: var(--margin-bottom);
+
+  // "[ name (count) ]", like the headings of the index pages.
+  &__title {
+    font-size: 1.05rem !important;
+    font-weight: bold;
+    margin: 0 0 14px !important;
+    overflow-wrap: anywhere;
+
+    small {
+      font-weight: normal;
+      color: var(--text-muted-color);
+    }
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    &__item {
+      .draft-badge {
+        @extend %draft-badge;
+      }
+    }
+
+    li {
+      margin: 5px 0px;
+    }
+
+    &__meta {
+      display: inline-block;
+      min-width: 100px;
+      // font-family: "SUSE Mono", sans-serif;
+      font-optical-sizing: auto;
+      font-style: normal;
+      line-height: 1rem;
+      color: var(--text-muted-color);
+    }
+
+    &__link {
+      text-transform: none !important;
+      text-decoration: underline;
+    }
+  }
+}

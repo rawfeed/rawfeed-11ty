@@ -1,0 +1,22 @@
+theme:
+  default: auto
+colors:
+  accent:
+    light: "#9D272A"
+    dark: "#F2A99D"
+  palette:
+    light: {}
+    dark: {}
+default:
+  separator: ⨟
+  width: 920
+  background_focus: false
+  rounding: false
+  user_select: text
+  font:
+    style: '"IBM Plex Mono", "DejaVu Sans Mono", Consolas, monospace'
+    size: 16px
+    spacing: normal
+sass:
+  sass_dir: src/styles
+  style: compressed

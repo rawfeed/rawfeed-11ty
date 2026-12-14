@@ -8,3 +8,8 @@ node_modules/
 *.bak
 .log
 
+
+.cache/
+headers/
+rawfeed-backup-*/
+src/_data/state.json.bak

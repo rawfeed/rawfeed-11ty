@@ -1,0 +1,79 @@
+blog:
+  subtitle: posts
+  list:
+    description: true
+    tags: true
+  archive:
+    title: archive
+    categories_title: categories
+    empty: No posts yet.
+  copy_code: Copy code
+  anchor_label: Link to this section
+  alerts:
+    note: Note
+    tip: Tip
+    important: Important
+    warning: Warning
+    caution: Caution
+  draft_badge: this is a draft
+  tags:
+    title: tags
+    per_page: 0
+  search:
+    enable: true
+    placeholder: type here to search for a post or Esc to exit
+    button_clean:
+      text: clean
+    results: results
+    loading: Loading search index…
+    load_error: Search is temporarily unavailable.
+    retry: Try again
+    no_results: No results found
+    excerpt_length: 200
+    content: false
+    content_length: 1000
+    weights:
+      title: 3
+      tags: 2
+      excerpt: 1
+      content: 0.5
+  pagination:
+    newer_text: newer posts
+    counter:
+      - page
+      - of
+    older_text: older posts
+  post:
+    reading_time:
+      enable: true
+      words_per_minute: 180
+      message:
+        - Read this post in approximately
+        - Read this post in less than
+      minutes_label:
+        - minute
+        - minutes
+    date_label: Published on
+    author: Posted by
+    related_posts:
+      enable: true
+      title: related posts
+    updated_on: Post updated on
+    tags_label: tags
+    end_of_post: end of post
+    comments:
+      title: comments
+      provider: ""
+      giscus:
+        repo: ""
+        repo_id: ""
+        repo_category: ""
+        category_id: ""
+        mapping: pathname
+        reactions_enabled: 1
+        theme: light
+        theme_light: noborder_light
+        theme_dark: noborder_gray
+        lang: en
+      disqus:
+        shortname: ""

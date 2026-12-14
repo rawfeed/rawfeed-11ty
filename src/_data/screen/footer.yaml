@@ -1,0 +1,19 @@
+footer:
+  top_button:
+    icon: ⇡
+    enable: true
+  copyright:
+    title: rawfeed-11ty
+    since: 2025
+    message: null
+  licenses:
+    title: Licenses
+    page_url: /licenses/
+  consent:
+    enable: false
+    message: This site uses analytics to count visits.
+    accept: Accept
+    decline: Decline
+    label: Cookie consent
+  message: |
+    Your impactful phrase!

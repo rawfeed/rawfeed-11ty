@@ -1,0 +1,37 @@
+.lang-switch {
+  position: relative;
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__list {
+    position: absolute;
+    right: 0;
+    z-index: 1000;
+    margin: 4px 0 0;
+    padding: 4px 0;
+    width: max-content;
+    max-width: min(16rem, 55vw);
+    background: var(--bg-color);
+    border: 1px dotted var(--border-color);
+
+    a,
+    span {
+      display: block;
+      padding: 4px 10px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__current {
+    font-weight: bold;
+    color: var(--text-color);
+  }
+}

@@ -1,0 +1,28 @@
+@media (scripting: none) {
+  .home-terminal {
+    display: none;
+  }
+}
+
+.home-text {
+  overflow-wrap: anywhere;
+}
+
+.command-menu {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 13px;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--text-muted-color);
+
+  .hint {
+    margin-left: auto;
+
+    @media (max-width: 630px) {
+      margin-left: 0;
+      flex-basis: 100%;
+    }
+  }
+}

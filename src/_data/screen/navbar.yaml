@@ -1,0 +1,46 @@
+navbar:
+  title: hey, i'm rawfeed-11ty!
+  description: A static site built with Eleventy
+  width: 920
+  skip_link: Skip to content
+  theme_toggle: Toggle light/dark theme
+  theme_dark: blackout
+  theme_light: flashbang
+  language:
+    label: Language
+  avatar:
+    mark: ""
+    open: true
+    flip: true
+    shape: hexagon
+    label: Open the avatar picture
+    modal_label: Avatar
+    image:
+      front:
+        light: /assets/images/avatars/light.png
+        dark: /assets/images/avatars/dark.png
+      back: /assets/images/avatars/back.png
+  menu:
+    label: Main menu
+    title: menu
+    home:
+      emoji: 🏠
+      title: /home
+    blog:
+      emoji: 📝
+      title: weblog
+      search:
+        emoji: 🔍
+        title: search
+      tags:
+        emoji: 🔖
+        title: tags
+      feed:
+        emoji: 📰
+        title: feed
+    pixels:
+      emoji: 📷
+      title: pixels
+    pub:
+      emoji: 📂
+      title: pub

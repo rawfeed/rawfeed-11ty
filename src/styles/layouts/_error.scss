@@ -1,0 +1,21 @@
+@use "../components/index";
+
+.error {
+  &-image {
+    max-width: 100%;
+    height: auto;
+    box-shadow: none;
+    @extend %gif_border;
+    margin-bottom: var(--margin-bottom);
+  }
+
+  &-title {
+    color: var(--primary-color);
+    font-weight: bold;
+  }
+
+  &-description {
+    font-size: 1.3rem;
+    opacity: .6;
+  }
+}

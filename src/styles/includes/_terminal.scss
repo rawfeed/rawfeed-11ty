@@ -1,0 +1,197 @@
+.terminal {
+  background: var(--terminal-bg-color);
+  color: var(--terminal-color);
+  border: 1px solid var(--terminal-border-color);
+}
+
+.terminal-header,
+.terminal-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+
+  @media (max-width: 630px) {
+    font-size: 11px;
+  }
+}
+
+.terminal-header {
+  align-items: center;
+  padding: 9px 15px;
+  color: var(--terminal-title-color);
+  background: #30312c;
+  border-bottom: 1px solid var(--terminal-header-border-bottom-color);
+
+  button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  &__title {
+    color: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .terminal-clear {
+    font-size: 12px;
+    color: #b7baae;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+}
+
+.terminal-screen {
+  height: 390px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 20px 19px 30px;
+  scrollbar-color: #5e6256 var(--terminal-bg-color);
+  font-size: 14px;
+  line-height: 1.7;
+  cursor: text;
+
+  a {
+    color: var(--terminal-screen-link-color);
+
+    &:hover {
+      background: var(--terminal-screen-link-color);
+      color: var(--terminal-bg-color);
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  code {
+    font: inherit;
+    color: inherit;
+  }
+
+  .prompt {
+    color: var(--terminal-prompt-text-color);
+    font-weight: bold;
+  }
+
+  .inputline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    align-items: baseline;
+
+    .prompt {
+      min-width: 0;
+    }
+  }
+
+  .terminal-input-wrap {
+    position: relative;
+    flex: 1 1 5ch;
+    min-width: 0;
+  }
+
+  .input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    padding: 0;
+    color: #f1f1e9;
+    background: transparent;
+    caret-color: var(--terminal-cursor-color);
+    caret-shape: block;
+    padding-left: 10px;
+    &:focus-visible {
+      outline: none !important;
+    }
+
+    &::placeholder {
+      color: #777e71;
+      // Keep the hint readable beside the block caret at the empty prompt.
+      text-indent: 1ch;
+    }
+  }
+}
+
+// Browsers without a block caret can still show a block at the empty prompt.
+@supports not (caret-shape: block) {
+  .terminal-input-wrap:has(.input:focus:placeholder-shown)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    width: 1ch;
+    height: 1em;
+    background: var(--terminal-cursor-color);
+    pointer-events: none;
+    animation: terminal-caret-blink 1s step-end infinite;
+  }
+
+  .terminal .input:focus:placeholder-shown {
+    caret-color: transparent;
+  }
+}
+
+@keyframes terminal-caret-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-input-wrap::after {
+    animation: none !important;
+  }
+}
+
+.terminal-block {
+  margin-bottom: 15px;
+}
+
+.terminal-dim {
+  color: #a3a598;
+}
+
+.terminal-foot {
+  border-top: 1px solid var(--terminal-header-border-bottom-color);
+  padding: 8px 15px;
+  color: #a3a598;
+  background: #242621;
+}
+
+@media (max-width: 630px) {
+  .terminal-screen {
+    height: 340px;
+    font-size: 12px;
+    padding: 14px 10px;
+  }
+
+  .terminal-header,
+  .terminal-foot {
+    padding: 8px 10px;
+  }
+
+  .terminal-foot span:last-child {
+    display: none;
+  }
+}
+
+.terminal-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+
+  .terminal-screen {
+    flex: 1;
+    min-height: 0;
+  }
+}

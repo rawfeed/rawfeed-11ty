@@ -1,46 +1,42 @@
 {
   "name": "rawfeed-11ty",
-  "version": "0.1.0",
-  "description": "A raw 11ty theme for minimalists",
-  "type": "module",
+  "version": "1.0.0",
+  "description": "RAWFeed theme for Eleventy",
   "scripts": {
-    "sass": "sass src/assets/scss:src/assets/css --no-source-map --style=compressed",
-    "watch:sass": "sass --watch src/assets/scss:src/assets/css",
-    "eleventy:build": "NODE_ENV=production eleventy --input=./src --output=./_site",
-    "eleventy:serve": "NODE_ENV=development eleventy --serve --port 4000 --watch --incremental",
-    "clean:cache": "node tools/scripts/clean.mjs --cache",
-    "clean:all": "node tools/scripts/clean.mjs --all",
-    "serve": "npm-run-all --parallel clean:cache watch:sass eleventy:serve",
-    "build": "npm-run-all --parallel clean:cache eleventy:build",
-    "create:post": "node tools/scripts/post.mjs",
-    "create:page": "node tools/scripts/page.mjs",
-    "create:pixel": "node tools/scripts/pixel.mjs",
-    "help": "node tools/scripts/help.mjs"
+    "rawfeed": "node scripts/rawfeed.mjs",
+    "build": "node scripts/rawfeed.mjs build",
+    "serve": "node scripts/rawfeed.mjs serve",
+    "preview": "node scripts/rawfeed.mjs preview",
+    "test": "npm run build && node --test",
+    "eleventy": "node scripts/rawfeed.mjs eleventy"
   },
-  "repository": "git+https://github.com/rawfeed/rawfeed-11ty.git",
-  "keywords": [
-    "rawfeed",
-    "theme",
-    "template",
-    "11ty",
-    "eleventy",
-    "retro"
-  ],
+  "keywords": [],
   "author": "William Canin <william.costa.canin@gmail.com> (https://williamcanin.github.io/)",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/rawfeed/rawfeed-11ty/issues"
-  },
-  "homepage": "https://rawfeed.github.io/rawfeed-11ty",
-  "devDependencies": {
+  "license": "CC-BY-4.0",
+  "type": "module",
+  "dependencies": {
     "@11ty/eleventy": "^3.1.2",
-    "@11ty/eleventy-plugin-rss": "^2.0.4",
-    "del": "^8.0.1",
-    "kleur": "^4.1.5",
-    "marked": "^16.4.1",
-    "npm-run-all": "^4.1.5",
-    "readline": "^1.3.0",
-    "sass": "^1.93.2",
-    "yaml": "^2.8.1"
+    "@11ty/eleventy-dev-server": "^2.0.8",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "cheerio": "^1.2.0",
+    "chokidar": "^3.6.0",
+    "commander": "^15.1.0",
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.12.0",
+    "html-minifier-terser": "^7.2.0",
+    "liquidjs": "^10.31.0",
+    "marked": "^18.4.1",
+    "sass": "^1.109.0",
+    "sharp": "^0.35.6",
+    "terser": "^5.51.4",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
   }
 }

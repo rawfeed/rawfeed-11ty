@@ -1,0 +1,5 @@
+{%- include assigned -%}
+
+<div class="alert alert-{{ include.type | default: 'info' }}{% if default.rounding %} rounding-plugins{% endif %}">
+  {{ include.content | markdownify }}
+</div>
