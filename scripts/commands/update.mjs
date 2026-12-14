@@ -14,7 +14,7 @@ const project = 'rawfeed-11ty';
 const repository = 'https://api.github.com/repos/rawfeed/' + project;
 const tagArchive = tag => 'https://codeload.github.com/rawfeed/' + project + '/tar.gz/refs/tags/' + tag;
 const versionPattern = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
-const managed = /^(?:package(?:-lock)?\.json$|(?:scripts|docs|tests)\/|\.eleventy\.js$|src\/(?:_(?:includes|layouts)\/|(?:scripts|styles|lib|templates)\/|assets\/(?:fonts|icons|vendors)\/|[^\/]+\.(?:mjs|js)$))/;
+const managed = /^(?:package(?:-lock)?\.json$|scripts\/|\.eleventy\.js$|src\/(?:_(?:includes|layouts)\/|(?:scripts|styles|lib|templates)\/|assets\/(?:fonts|icons|vendors)\/|[^\/]+\.(?:mjs|js)$))/;
 
 async function stat(file) {
   return fs.lstat(file).catch(error => {

@@ -8,7 +8,7 @@ import { update } from '../../scripts/commands/update.mjs';
 
 const project = JSON.parse(await fs.readFile(new URL('../../package.json', import.meta.url))).name;
 
-async function fixture(t, { missingLock = false } = {}) {
+async function fixture(t, { missingLock = false, maintenanceFiles = false } = {}) {
   const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'rawfeed-update-test-'));
   t.after(() => fs.rm(temporary, { recursive: true, force: true }));
   const root = path.join(temporary, 'root');
@@ -41,6 +41,14 @@ async function fixture(t, { missingLock = false } = {}) {
     await fs.writeFile(file, format(JSON.stringify(values)));
   }
   if (missingLock) await fs.unlink(path.join(release, 'package-lock.json'));
+  if (maintenanceFiles) {
+    for (const [dir, text] of [[root, 'Local guide'], [release, 'Release guide']]) {
+      await fs.mkdir(path.join(dir, 'docs/user-guide'), { recursive: true });
+      await fs.writeFile(path.join(dir, 'docs/user-guide/02-commands.md'), text);
+    }
+    await fs.mkdir(path.join(release, 'tests'));
+    await fs.writeFile(path.join(release, 'tests/release.test.mjs'), '// Release test');
+  }
   const archive = path.join(temporary, 'release.tar.gz');
   await tar.c({ file: archive, cwd: temporary, gzip: true }, ['release']);
   const request = async url => url.endsWith('/latest')
@@ -103,4 +111,18 @@ test('a failed file replacement restores files already applied', async t => {
   await assert.rejects(update({ ...options, root }), /simulated replacement failure/);
   assert.deepEqual(await fs.readFile(path.join(root, config)), configBefore);
   assert.deepEqual(await fs.readFile(path.join(root, 'package.json')), packageBefore);
+});
+
+test('ignores release documentation and tests while applying a code update', async t => {
+  const { root, ...options } = await fixture(t, { maintenanceFiles: true });
+  await update({ ...options, root, dryRun: true });
+  await assert.rejects(fs.stat(path.join(root, 'tmp')), { code: 'ENOENT' });
+
+  await update({ ...options, root });
+  assert.equal(await fs.readFile(path.join(root, 'docs/user-guide/02-commands.md'), 'utf8'), 'Local guide');
+  await assert.rejects(fs.stat(path.join(root, 'tests/release.test.mjs')), { code: 'ENOENT' });
+  const [backup] = await fs.readdir(path.join(root, 'tmp'));
+  const manifest = JSON.parse(await fs.readFile(path.join(root, 'tmp', backup, 'changes.json'), 'utf8'));
+  assert.ok(manifest.some(({ file }) => file === 'scripts/example.txt'));
+  assert.ok(manifest.every(({ file }) => !/^(docs|tests)\//.test(file)));
 });
