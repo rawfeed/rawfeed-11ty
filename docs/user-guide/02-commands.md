@@ -45,6 +45,10 @@ Creation commands accept `--lang <code>` and `--ref <ref>`; `-y` skips overwrite
 
 `lang:add <code>` prepares a language's content and interface data. `lang:rm <code>` removes it after confirmation; pass `-y` to skip the prompt.
 
+The translation command reads `scripts/templates/SKILL.md` from the project. For interactive use, `npm run rawfeed -- translate --install-skill` copies it to `.claude/skills/rawfeed-translate/SKILL.md` and `.agents/skills/rawfeed-translate/SKILL.md` in the site directory.
+
+Translation instructions include page and post front matter `tags` and `categories`. Translated values containing spaces use YAML double quotes.
+
 The translation commands are `translate`, `blog:translate`, `page:translate`, `pixel:translate`, and `config:translate`. They support `--lang`, `--agent` (`claude`, `codex`, or `opencode`), `--model`, `--effort`, `--ignore`, `--update`, `--dry-run`, and `--yes`. `translate` also accepts `--only posts,pages,pixels,data` and `--install-skill`. Use `npm run rawfeed ai status` to inspect locally available agents. AI translation requires the selected agent to be installed and authenticated.
 
 Examples:
