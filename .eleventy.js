@@ -8,6 +8,7 @@ import * as robots from './src/_includes/output/robots.mjs';
 import * as sitemap from './src/_includes/output/sitemap.mjs';
 
 export default function configure(eleventy) {
+  eleventy.addPassthroughCopy({ public: '/' });
   eleventy.addDataExtension('yaml', contents => YAML.parse(contents));
   eleventy.addWatchTarget('src/**/*');
   eleventy.on('eleventy.after', async ({ directories, outputMode, results }) => {
