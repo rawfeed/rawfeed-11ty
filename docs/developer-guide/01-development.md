@@ -25,3 +25,7 @@ The production CLI build uses a temporary directory, minifies the generated site
 - `npm test` builds and runs the Node test suite.
 
 Use `npm run rawfeed -- help` for the current command list. Configuration and content conventions are covered in the [documentation index](../README.md).
+
+## GitHub releases
+
+Pushing a tag whose name starts with `v` (for example, `v1.2.0`) runs `.github/workflows/version.yml` and publishes a GitHub Release. The release includes `.tar.gz` and `.zip` archives of the versioned source at that tag, with generated release notes.

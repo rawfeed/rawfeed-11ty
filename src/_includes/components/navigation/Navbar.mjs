@@ -111,7 +111,7 @@ ${raw("<!-- modal avatar -->")}
     ${menuPages.map(item => (
       html`<span class="menu-wrap-link"><a${attr("class", page.url === item.url ? 'menu-active' : undefined)}${attr("href", relative(item.url))}${attr("aria-current", page.url === item.url ? 'page' : undefined)}>${String(item.title ?? '').toLowerCase()}</a></span>`
     ))}
-    ${hasPub && html`<span class="menu-wrap-link"><a${attr("href", relative('/pub/'))}>${or(navbar.menu.pub.title, 'pub')}</a></span>`}
+    ${hasPub && html`<span class="menu-wrap-link"><a${attr("href", relative('/pub/'))} target="_blank" rel="noopener noreferrer">${or(navbar.menu.pub.title, 'pub')}</a></span>`}
   </nav>
 </header>
 `;

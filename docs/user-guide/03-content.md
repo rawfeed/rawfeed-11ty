@@ -29,3 +29,5 @@ The theme supports Liquid in Markdown content and provides helpers in `src/_incl
 ```
 
 See the sample pages and posts for examples of code blocks, alerts, images, charts, details, tabs, social links, and video embeds. A video player can require a corresponding host in the Content Security Policy settings; see [Configuration](04-configuration.md).
+
+The `pub` link in the site navigation opens the public files index in a new browser tab. It is shown when the project has public files configured.
