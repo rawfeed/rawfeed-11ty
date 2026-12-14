@@ -1,6 +1,6 @@
-import SocialIcons from '../social/SocialIcons.mjs';
+import { attr, html, raw } from "../../../lib/rendering/html.mjs";
 import { markdown, relative, site } from '../../../site.mjs';
-import { html, raw, attr } from "../../../lib/rendering/html.mjs";
+import SocialIcons from '../social/SocialIcons.mjs';
 
 export default function Footer(props) {
   const { screen } = props;
@@ -23,7 +23,7 @@ ${topButton?.enable && (
         </div>`
       )}
       <div class="footer-made-by">
-        Using the <a href="https://rawfeed.github.io/rawfeed-jekyll" target="_blank" rel="noopener noreferrer">rawfeed</a>
+        Using the <a href="https://rawfeed.github.io/" target="_blank" rel="noopener noreferrer">RAWFeed</a>
         theme for <a href="https://www.11ty.dev/" target="_blank" rel="noopener noreferrer">Eleventy</a>.
       </div>
     </div>
