@@ -8,12 +8,16 @@
 
 ## Create a site
 
-Clone the repository and install dependencies:
+Run the installer from the directory where you want the site created:
 
 ```sh
-git clone https://github.com/rawfeed/rawfeed-11ty.git my-site
-cd my-site
-npm install
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-11ty.sh)"
+```
+
+The installer creates the `rawfeed-11ty` directory by default and installs production dependencies. When it finishes, enter the project directory and start the development server:
+
+```sh
+cd rawfeed-11ty
 npm run serve
 ```
 
