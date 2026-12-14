@@ -54,3 +54,19 @@ npm run rawfeed ai status
 npm run rawfeed -- blog:translate --lang pt-br --dry-run
 npm run rawfeed -- translate --agent codex --only posts,pages
 ```
+
+## Update the theme
+
+Run `npm run update` from the site root to install the latest stable GitHub release. The updater compares the release with your installed version and local files. For configuration files, it adds newly introduced keys while preserving your existing values and keys you removed. Code changes are merged when possible. If a file has conflicting edits, the update stops and reports the conflict.
+
+Preview the file changes without applying them with `npm run update -- --dry-run`. The updater keeps a backup under `tmp/rawfeed-update-backup-*`, including a `changes.json` manifest of changed paths. Run `npm run build` and `npm test` afterward to check the site.
+
+For a site that does not yet have the update command, extract the latest release into a separate directory, install its dependencies, and run its updater against the site. If the installed version archive is unavailable, also extract a pristine copy of that version and pass it as `--base`:
+
+```sh
+cd /path/to/latest-release
+npm ci
+node scripts/commands/update.mjs --project /path/to/site --base /path/to/clean-installed-version
+```
+
+The `--base` directory must be a pristine copy of the site's installed version. Git must be installed for merging concurrent code edits. The site and release directories must have their matching project name and version in `package.json`.

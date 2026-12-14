@@ -163,6 +163,7 @@ test("shows help for every command", () => {
     "rawfeed",
     "serve",
     "test",
+    "update",
   ]);
   const unknown = cli("blog:translate", "--nope");
   assert.equal(unknown.status, 1);

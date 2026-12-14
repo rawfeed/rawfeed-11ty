@@ -8,7 +8,8 @@
     "serve": "node scripts/rawfeed.mjs serve",
     "preview": "node scripts/rawfeed.mjs preview",
     "test": "npm run build && node --test",
-    "eleventy": "node scripts/rawfeed.mjs eleventy"
+    "eleventy": "node scripts/rawfeed.mjs eleventy",
+    "update": "node scripts/commands/update.mjs"
   },
   "keywords": [],
   "author": "William Canin <william.costa.canin@gmail.com> (https://williamcanin.github.io/)",
@@ -29,6 +30,7 @@
     "marked": "^18.4.1",
     "sass": "^1.109.0",
     "sharp": "^0.35.6",
+    "tar": "^8.1.8",
     "terser": "^5.51.4",
     "yaml": "^2.9.1"
   },
