@@ -113,6 +113,22 @@ test('a failed file replacement restores files already applied', async t => {
   assert.deepEqual(await fs.readFile(path.join(root, 'package.json')), packageBefore);
 });
 
+test('updates an installed site missing maintenance files changed since the baseline', async t => {
+  const { root, base, ...options } = await fixture(t, { maintenanceFiles: true });
+  await fs.rm(path.join(root, 'docs'), { recursive: true });
+  for (const file of ['docs/user-guide/02-commands.md', 'tests/release.test.mjs']) {
+    const previous = path.join(base, file);
+    await fs.mkdir(path.dirname(previous), { recursive: true });
+    await fs.writeFile(previous, 'Previous release');
+  }
+  await update({ root, base, ...options, dryRun: true });
+  await update({ root, base, ...options });
+  assert.equal(JSON.parse(await fs.readFile(path.join(root, 'package.json'))).version, '1.1.0');
+  for (const directory of ['docs', 'tests']) {
+    await assert.rejects(fs.stat(path.join(root, directory)), { code: 'ENOENT' });
+  }
+});
+
 test('ignores release documentation and tests while applying a code update', async t => {
   const { root, ...options } = await fixture(t, { maintenanceFiles: true });
   await update({ ...options, root, dryRun: true });

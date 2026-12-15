@@ -61,16 +61,21 @@ npm run rawfeed -- translate --agent codex --only posts,pages
 
 ## Update the theme
 
-Run `npm run update` from the site root to install the latest stable GitHub release. The updater compares the release with your installed version and local files. It updates project runtime files and configuration, while excluding documentation and test files. For configuration files, it adds newly introduced keys while preserving your existing values and keys you removed. Code changes are merged when possible. A conflict in a managed project file stops the update and reports the conflict.
+Update from the site root to install the latest stable GitHub release:
 
-Preview the file changes without applying them with `npm run update -- --dry-run`. The updater keeps a backup under `tmp/rawfeed-update-backup-*`, including a `changes.json` manifest of changed paths. Run `npm run build` and `npm test` afterward to check the site.
+1. Create a backup archive with `npm run rawfeed -- backup`. It is saved in `tmp/backup-<timestamp>.zip` by default.
+2. Review the [latest release notes](https://github.com/rawfeed/rawfeed-11ty/releases), then preview the update with `npm run update -- --dry-run`. This prints the planned file changes without applying them.
+3. Apply the update with `npm run update`.
+4. Build with `npm run build`, then run `npm run serve` and inspect the site in your browser.
 
-If an older updater stops on a conflict in `docs/` or `tests/`, extract the corrected release into a separate directory, install its dependencies there, and run its updater against the existing site. Pass `--base` only when the installed-version archive is unavailable, using a pristine copy of that version:
+The updater merges runtime code where possible and keeps local configuration values while adding new configuration keys. Documentation and tests are excluded. If the plan reports a conflict, it stops before applying project file changes. Review the conflicting local edits before trying again. An applied update keeps a second backup under `tmp/rawfeed-update-backup-*`, with `changes.json` listing the affected paths.
+
+Fresh installs from Eleventy 1.0.0 and 1.0.1 automatically repair the original updater. If an existing site on either version stops with a conflict in `docs/` or `tests/`, first run this repair from the site root, then repeat the dry run and update:
 
 ```sh
-cd /path/to/latest-release
-npm ci
-node scripts/commands/update.mjs --project /path/to/site --base /path/to/clean-installed-version
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-11ty.sh)" -- --repair-updater
+npm run update -- --dry-run
+npm run update
 ```
 
-The `--base` directory must be a pristine copy of the site's installed version. Git must be installed for merging concurrent code edits. The site and release directories must have their matching project name and version in `package.json`.
+The optional site path defaults to the current directory. The repair is idempotent and changes only an unmodified original updater in a supported version. It leaves customized or unsupported updaters unchanged. For other updater conflicts, use the updater from a corrected release checkout. Run `npm ci` in that checkout, then `node scripts/commands/update.mjs --project /path/to/site`. Pass `--base /path/to/clean-installed-version` only if the installed-version archive cannot be downloaded. Git must be available for the updater to merge local code edits.
