@@ -27,6 +27,46 @@ test('browser regressions', async t => {
     return existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
   });
 
+  await t.test('terminal and contact link colors in both themes', async () => {
+    const color = locator => locator.evaluate(element => getComputedStyle(element).color);
+
+    for (const theme of ['light', 'dark']) {
+      await page.goto('/');
+      await page.fill('#terminal-command', 'theme ' + theme);
+      await page.keyboard.press('Enter');
+      await page.waitForSelector('html[data-theme="' + theme + '"]');
+      const terminalLink = page.locator('.terminal-screen').getByText('Link color check');
+      await page.locator('.terminal-history').evaluate(history => {
+        history.insertAdjacentHTML('afterbegin', '<a href="#">Link color check</a>');
+      });
+      assert.equal(await color(terminalLink), 'rgb(170, 223, 148)');
+      await terminalLink.hover();
+      assert.equal(await terminalLink.evaluate(link => getComputedStyle(link).backgroundColor), 'rgb(170, 223, 148)');
+
+      await page.goto('/contact/');
+      await page.waitForSelector('html[data-theme="' + theme + '"]');
+      // The default build displays the setup guide instead of the form.
+      await page.locator('main').evaluate(main => {
+        main.insertAdjacentHTML('afterbegin', `
+          <form class="contact-form">
+            <button class="text-link contact-form__submit" type="submit">Send color check</button>
+            <a href="#">Link color check</a>
+          </form>
+        `);
+      });
+      const submit = page.getByRole('button', { name: 'Send color check' });
+      const link = page.getByRole('link', { name: 'Link color check' });
+      assert.equal(await color(submit), await color(link));
+      await submit.hover();
+      const submitHoverColor = await color(submit);
+      await link.hover();
+      assert.equal(submitHoverColor, await color(link));
+      await link.focus();
+      await page.keyboard.press('Shift+Tab');
+      assert.equal(await submit.evaluate(button => button.matches(':focus-visible')), true);
+    }
+  });
+
   await t.test('contact fits narrow screens and each tab group works independently', async () => {
     await page.goto('/contact/');
     for (const width of [320, 1280]) {
