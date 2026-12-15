@@ -1,6 +1,6 @@
 {
   "name": "rawfeed-11ty",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "RAWFeed theme for Eleventy",
   "scripts": {
     "rawfeed": "node scripts/rawfeed.mjs",
