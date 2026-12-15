@@ -37,3 +37,7 @@ This guide describes migrating from the previous Eleventy 0.1.x release. That ve
 6. Replace old npm command usage: use `npm run rawfeed -- create:draft` in place of `create:post`, then publish a draft with `npm run rawfeed -- post:draft`. Replace old `clean:*` invocations with `npm run rawfeed -- clean:cache` or `npm run rawfeed -- clean:all`. The old Sass-specific tasks are handled by the current `build` and `serve` commands. Review custom utilities previously under `tools/scripts/` against the current `scripts/` CLI and modules; do not replace current `scripts/rawfeed.mjs` or project configuration with the old versions.
 
 The previous `.eleventy.js` declared collections from the underscore-prefixed directories and supplied old filters. The current `.eleventy.js` configures YAML data, watches `src/`, uses `src/routes.11ty.js` for generated routes, and writes generated assets/feeds/robots/sitemap after a successful filesystem build. Recheck paths and behavior against current source rather than assuming old collection names or filters remain available.
+
+## Resume item classes
+
+In `src/_data/screen/resume.yaml`, each object in `sidebar.contact.items` and `sidebar.skills.section` accepts an optional `classes` string. The theme adds its space-separated CSS classes to that contact row or skills group. For example, set `classes: 'mb-4'` to add bottom margin. Leave it empty or omit it to use the default styling.
