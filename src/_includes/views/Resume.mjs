@@ -46,7 +46,7 @@ export default function Resume(props) {
                         <span class="section-item__title">${raw(text(item?.key))}</span>
                       ` : null}
                       ${has(item?.link) ? html`
-                        <a${attr("href", item.link)} target="_blank" rel="noopener noreferrer">${raw(text(item?.value))}</a>
+                        <a${attr("href", /^[^\s:/@]+@[^\s:/@]+$/.test(item.link) ? `mailto:${item.link}` : item.link)}${attr("target", /^[^\s:/@]+@[^\s:/@]+$/.test(item.link) || /^mailto:/i.test(item.link) ? null : "_blank")} rel="noopener noreferrer">${raw(text(item?.value))}</a>
                       ` : html`
                         ${raw(text(item?.value))}
                       `}

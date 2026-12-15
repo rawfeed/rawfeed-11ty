@@ -33,7 +33,7 @@ export default function Donate(props) {
               ${!service.copyable && (
                 html`<div class="row">
                   <div class="col">
-                    <a class="fw-bold donation__btn"${attr("href", service.address ?? '')} target="_blank" rel="noopener">Open</a>
+                    <a class="text-link"${attr("href", service.address ?? '')} target="_blank" rel="noopener">${donate.open_button?.text || 'Open'}</a>
                   </div>
                 </div>`
               )}

@@ -41,3 +41,7 @@ The previous `.eleventy.js` declared collections from the underscore-prefixed di
 ## Resume item classes
 
 In `src/_data/screen/resume.yaml`, each object in `sidebar.contact.items` and `sidebar.skills.section` accepts an optional `classes` string. The theme adds its space-separated CSS classes to that contact row or skills group. For example, set `classes: 'mb-4'` to add bottom margin. Leave it empty or omit it to use the default styling.
+
+## Resume email links and donation button text
+
+In `src/_data/screen/resume.yaml`, a bare email address in `sidebar.contact.items[].link` is converted to a `mailto:` link. Regular URLs continue to open as external links. In `src/_data/screen/donate.yaml`, set `donate.open_button.text` to customize the label for donation service links. It defaults to `Open` when omitted. The copy button label remains controlled by `donate.copy_button.text`.

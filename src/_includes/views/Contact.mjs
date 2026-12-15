@@ -57,7 +57,7 @@ ${form.enabled ? html`
           html`<small class="contact-form__captcha-notice">${raw(or(contact.captcha.notice, 'This form is protected by Google Cloud Fraud Defense (reCAPTCHA).'))}</small>`
         )}
         <div class="d-flex justify-content-end mb-5">
-          <button id="submitButton" type="submit" class="btn contact-form__submit">${raw(or(contact.button.text, 'Send!'))}</button>
+          <button id="submitButton" type="submit" class="text-link contact-form__submit">${raw(or(contact.button.text, 'Send!'))}</button>
         </div>
       </form>
     </div>
