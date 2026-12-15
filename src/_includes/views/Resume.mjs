@@ -41,7 +41,7 @@ export default function Resume(props) {
                 <section class="section resume-contact">
                   <h2 class="section-title">${raw(text(resume?.sidebar?.contact?.caption))}</h2>
                   ${(resume?.sidebar?.contact?.items || []).map((item, index, all) => html`
-                    <div class="section-item">
+                    <div${attr("class", ["section-item", item?.classes].filter(Boolean).join(" "))}>
                       ${has(item?.key) ? html`
                         <span class="section-item__title">${raw(text(item?.key))}</span>
                       ` : null}
@@ -98,7 +98,7 @@ export default function Resume(props) {
                 <section class="section skills">
                   <h2 class="section-title">${raw(text(resume?.sidebar?.skills?.caption))}</h2>
                   ${(resume?.sidebar?.skills?.section || []).map((item, index, all) => html`
-                    <div class="section-item">
+                    <div${attr("class", ["section-item", item?.classes].filter(Boolean).join(" "))}>
                       <div class="group">
                         ${raw(text(item?.group))}:</div>
                       <div class="tools">
