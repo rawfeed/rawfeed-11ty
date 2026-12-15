@@ -13,17 +13,8 @@ export default function Donate(props) {
   return html`
 <div id="donation"${attr("class", ['donation', 'py-5', ...boxClasses(v.settings)])}>
   <div class="container">
-    ${(donate.title || donate.description) && (
-      html`<div class="row justify-content-center mb-5">
-        <div class="col-lg-8 text-center">
-          <h1 class="display-5 fw-bold mb-3 donation__title">${raw(donate.title)}</h1>
-          <p class="mb-0 donation__description">${raw(donate.description)}</p>
-        </div>
-      </div>`
-    )}
-
     <div class="row mt-5">
-      <div class="col donation__content markdown-content">${raw(content)}</div>
+      <div class="col donation__content markdown-content text-center">${raw(content)}</div>
     </div>
 
     <div class="donation-list d-flex flex-column gap-4">

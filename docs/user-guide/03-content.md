@@ -18,6 +18,8 @@ Posts, drafts, and photos use filenames beginning with `YYYY-MM-DD-`. Drafts are
 
 A regular page in `src/pages/` appears in the main menu for its language when `in_menu: true` and the page is published. `create:page` sets `in_menu: true` but starts with `published: false`, so publish the page to show it in the menu.
 
+The centered heading and introductory description on the donate page are Markdown content in `src/pages/donate.md`. The donation methods and their labels remain in `src/_data/screen/donate.yaml`.
+
 Use `ref` to associate translated copies. Secondary-language content and screen data live in language-code subdirectories, such as `src/posts/pt-br/` and `src/_data/screen/pt-br/`. The default language and available secondary languages are configured in `src/_data/language.yaml` and `src/_data/state.json` respectively.
 
 ## Markdown helpers
